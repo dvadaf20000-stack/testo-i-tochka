@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" fill="none" role="img" aria-label="Иллюстрация: тесто в миске, скалка и колосья на тёплом столе">
+  <rect x="16" y="16" width="488" height="488" rx="44" fill="#F4E5CE"/>
+  <circle cx="398" cy="112" r="54" fill="#EFC58C" opacity=".55"/>
+  <g stroke="#E3B46A" stroke-width="4" stroke-linecap="round" opacity=".7">
+    <path d="M398 38v14"/><path d="M458 52l-10 10"/><path d="M472 112h-14"/><path d="M458 172l-10-10"/>
+  </g>
+
+  <path d="M16 362h488v142H16z" fill="#C98D5D"/>
+  <path d="M16 362h488" stroke="#8B5A35" stroke-width="5"/>
+  <path d="M54 392c58-14 132-12 190 2 58 14 136 12 222-4v112H54V392Z" fill="#F5E7D0" opacity=".92"/>
+
+  <!-- миска -->
+  <path d="M130 292c0 62 42 102 130 102s130-40 130-102H130Z" fill="#D9A87E"/>
+  <path d="M130 292c0 62 42 102 130 102s130-40 130-102" stroke="#B87F55" stroke-width="4"/>
+  <ellipse cx="260" cy="292" rx="130" ry="28" fill="#EACDA9"/>
+  <ellipse cx="260" cy="289" rx="106" ry="19" fill="#F3DEBB"/>
+  <path d="M232 286c14-9 34-9 48 0" stroke="#D8B98F" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- скалка -->
+  <g transform="rotate(-16 260 424)">
+    <rect x="150" y="410" width="220" height="26" rx="13" fill="#B97A4C"/>
+    <rect x="119" y="415" width="36" height="16" rx="8" fill="#9A6038"/>
+    <rect x="365" y="415" width="36" height="16" rx="8" fill="#9A6038"/>
+    <path d="M176 418h168" stroke="#D49A69" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- колосья -->
+  <g stroke="#B9814F" stroke-width="3.5" stroke-linecap="round">
+    <path d="M92 350C82 308 84 270 96 238"/>
+    <path d="M428 346c12-40 10-78-2-108"/>
+  </g>
+  <g fill="#DBA867">
+    <ellipse cx="91" cy="258" rx="4.5" ry="10" transform="rotate(-24 91 258)"/>
+    <ellipse cx="99" cy="274" rx="4.5" ry="10" transform="rotate(-24 99 274)"/>
+    <ellipse cx="90" cy="289" rx="4.5" ry="10" transform="rotate(-40 90 289)"/>
+    <ellipse cx="431" cy="250" rx="4.5" ry="10" transform="rotate(24 431 250)"/>
+    <ellipse cx="423" cy="266" rx="4.5" ry="10" transform="rotate(24 423 266)"/>
+    <ellipse cx="432" cy="281" rx="4.5" ry="10" transform="rotate(40 432 281)"/>
+  </g>
+
+  <g fill="#FFF4E2" opacity=".8">
+    <circle cx="80" cy="398" r="3"/><circle cx="106" cy="416" r="2"/><circle cx="70" cy="432" r="2.5"/>
+    <circle cx="452" cy="400" r="3"/><circle cx="430" cy="424" r="2"/><circle cx="466" cy="438" r="2.5"/>
+  </g>
+</svg>

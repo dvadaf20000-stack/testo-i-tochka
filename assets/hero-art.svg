@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 620" fill="none" role="img" aria-label="Тёплая сцена в пекарне: хлеб на закваске, сезонная выпечка и чашка кофе">
+  <defs>
+    <linearGradient id="wall" x1="300" y1="0" x2="300" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBF0DD"/><stop offset="1" stop-color="#F0D8B9"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="450" x2="0" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C98D5D"/><stop offset="1" stop-color="#A96E43"/>
+    </linearGradient>
+    <clipPath id="arch"><path d="M70 615V250a230 230 0 0 1 460 0v365H70Z"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#arch)">
+    <rect width="600" height="620" fill="url(#wall)"/>
+
+    <!-- солнце -->
+    <circle cx="420" cy="125" r="72" fill="#EFC58C" opacity=".62"/>
+    <g stroke="#EFC58C" stroke-width="5" stroke-linecap="round" opacity=".55">
+      <path d="M420 28v16"/><path d="M492 53l-11 12"/><path d="M518 125h-16"/>
+      <path d="M492 197l-11-12"/><path d="M348 53l11 12"/><path d="M322 125h16"/>
+    </g>
+
+    <!-- полка с баночками -->
+    <path d="M70 255h460" stroke="#DCBB95" stroke-width="5"/>
+    <g>
+      <rect x="112" y="196" width="42" height="58" rx="9" fill="#E6C69D"/>
+      <rect x="108" y="190" width="50" height="12" rx="5" fill="#A96E43"/>
+      <rect x="166" y="208" width="34" height="46" rx="8" fill="#EFD6B2"/>
+      <rect x="162" y="202" width="42" height="11" rx="5" fill="#B97A4C"/>
+      <path d="M462 252v-36c0-12 10-20 22-20s22 8 22 20v36" fill="#E9CDA6"/>
+      <path d="M458 216h52" stroke="#A96E43" stroke-width="9" stroke-linecap="round"/>
+      <path d="M484 196c-14-16-8-30 2-36 8 10 10 24-2 36Z" fill="#9DAE7E"/>
+      <path d="M484 196c14-14 26-10 32-2-10 10-22 12-32 2Z" fill="#AFBE8E"/>
+    </g>
+
+    <!-- стол -->
+    <rect x="0" y="450" width="600" height="170" fill="url(#wood)"/>
+    <path d="M0 450h600" stroke="#8B5A35" stroke-width="5"/>
+    <path d="M55 484c70-16 158-14 234 2 76 16 168 14 256-4v138H55V484Z" fill="#F3E4CB" opacity=".9"/>
+
+    <!-- корзина -->
+    <path d="M150 424h252l-24 96H174l-24-96Z" fill="#B97A4C"/>
+    <path d="M150 424h252" stroke="#8A5432" stroke-width="10" stroke-linecap="round"/>
+    <g stroke="#9A6038" stroke-width="4" opacity=".8">
+      <path d="M158 450h236"/><path d="M164 472h224"/><path d="M170 494h212"/>
+      <path d="M190 426l6 92"/><path d="M232 426l4 92"/><path d="M274 426v92"/><path d="M316 426l-4 92"/><path d="M358 426l-6 92"/>
+    </g>
+
+    <!-- булки -->
+    <ellipse cx="226" cy="416" rx="68" ry="42" fill="#DDA45F"/>
+    <path d="M196 405l18-15M222 398l18-15M248 402l16-13" stroke="#B9783C" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="322" cy="420" rx="58" ry="36" fill="#E8B877"/>
+    <path d="M300 412l14-12M322 408l14-12M342 413l12-10" stroke="#C98D4B" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="278" cy="393" rx="30" ry="18" fill="#F0C88C"/>
+    <path d="M268 389l8-7M282 388l8-7" stroke="#C98D4B" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- чашка -->
+    <ellipse cx="480" cy="544" rx="54" ry="12" fill="#E7D1B0"/>
+    <path d="M452 472h56v46c0 13-12 21-28 21s-28-8-28-21v-46Z" fill="#FFF8EA"/>
+    <path d="M508 480c24-3 25 28 2 30" stroke="#FFF8EA" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="480" cy="472" rx="28" ry="7" fill="#70462E"/>
+    <g stroke="#EFDCC0" stroke-width="4" stroke-linecap="round" opacity=".85">
+      <path d="M468 452c-8-11 7-15 0-26"/>
+      <path d="M486 450c-8-11 7-15 0-26"/>
+    </g>
+
+    <!-- колос -->
+    <path d="M106 452C96 418 94 382 104 350" stroke="#B9814F" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#DBA867">
+      <ellipse cx="100" cy="366" rx="5" ry="11" transform="rotate(-24 100 366)"/>
+      <ellipse cx="108" cy="380" rx="5" ry="11" transform="rotate(-24 108 380)"/>
+      <ellipse cx="99" cy="393" rx="5" ry="11" transform="rotate(-42 99 393)"/>
+      <ellipse cx="110" cy="405" rx="5" ry="11" transform="rotate(-18 110 405)"/>
+    </g>
+
+    <!-- мука -->
+    <g fill="#FFF4E2" opacity=".75">
+      <circle cx="128" cy="520" r="3"/><circle cx="150" cy="542" r="2"/><circle cx="96" cy="538" r="2.5"/>
+      <circle cx="410" cy="560" r="3"/><circle cx="380" cy="578" r="2"/><circle cx="440" cy="576" r="2.5"/>
+      <circle cx="300" cy="548" r="2"/>
+    </g>
+  </g>
+
+  <path d="M70 615V250a230 230 0 0 1 460 0v365H70Z" stroke="#E7CFAF" stroke-width="2"/>
+</svg>

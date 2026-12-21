@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тесто &amp; Точка — презентация бренда</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FBF5EA;
+      --cream-deep: #F4E7D4;
+      --terracotta: #C46543;
+      --terracotta-dark: #A9502F;
+      --brown: #5C3E2B;
+      --brown-soft: #8A6A52;
+      --gold: #E3B46A;
+      --line: #E8D8C1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--brown);
+      font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+    }
+    .slide {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      display: grid;
+      place-items: center;
+      padding: 70px 8vw;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+    .slide:nth-child(even) { background: var(--cream-deep); }
+    .slide-inner { width: min(1000px, 100%); }
+    .label {
+      font-size: .8rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--terracotta-dark); margin: 0 0 18px;
+    }
+    h1, h2 { font-family: "Playfair Display", Georgia, serif; line-height: 1.14; margin: 0 0 20px; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); }
+    h2 { font-size: clamp(2rem, 5vw, 3.6rem); }
+    p { font-size: clamp(1rem, 1.8vw, 1.25rem); color: var(--brown-soft); max-width: 760px; line-height: 1.6; }
+    .logo { display: block; width: min(560px, 100%); height: auto; margin-bottom: 28px; }
+    .tagline { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 1.5rem; color: var(--terracotta); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; }
+    .tile { background: #FFFDF8; border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+    .tile span { display: block; font-size: 2rem; margin-bottom: 10px; color: var(--terracotta); }
+    .tile h3 { font-family: "Playfair Display", Georgia, serif; margin: 0 0 8px; font-size: 1.25rem; }
+    .tile p { font-size: .95rem; margin: 0; }
+    .steps { counter-reset: step; display: grid; gap: 12px; margin-top: 28px; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step; display: flex; align-items: center; gap: 16px;
+      padding: 14px 20px; border: 1px solid var(--line); border-radius: 16px; background: #FFFDF8;
+      font-weight: 700;
+    }
+    .steps li::before {
+      content: counter(step, decimal-leading-zero); flex: none;
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(196,101,67,.12); color: var(--terracotta); font-size: .85rem;
+    }
+    .swatches { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+    .swatch { width: 150px; }
+    .chip { height: 92px; border-radius: 18px; border: 1px solid rgba(92,62,43,.1); }
+    .swatch strong { display: block; margin-top: 10px; font-size: .9rem; }
+    .swatch small { color: var(--brown-soft); }
+    .action {
+      display: inline-block; margin-top: 18px; padding: 15px 30px; border-radius: 999px;
+      background: var(--terracotta-dark); color: #fff; font-weight: 800; text-decoration: none;
+    }
+    .dots { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 10; display: grid; gap: 10px; }
+    .dots a { width: 9px; height: 9px; border-radius: 50%; background: rgba(92,62,43,.25); }
+    .dots a:hover { background: var(--terracotta); }
+    .hero-logo { background: #FFFDF8; border-radius: 36px; padding: 60px; box-shadow: 0 30px 70px rgba(92,62,43,.1); }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-logo { padding: 28px; }
+      .slide { padding: 60px 24px; }
+      .dots { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="dots" aria-label="Слайды">
+    <a href="#s1" aria-label="Слайд 1"></a><a href="#s2" aria-label="Слайд 2"></a>
+    <a href="#s3" aria-label="Слайд 3"></a><a href="#s4" aria-label="Слайд 4"></a>
+    <a href="#s5" aria-label="Слайд 5"></a><a href="#s6" aria-label="Слайд 6"></a>
+  </nav>
+
+  <section class="slide" id="s1">
+    <div class="slide-inner">
+      <img class="logo" src="assets/logo.svg" alt="Тесто & Точка — семейная пекарня">
+      <p class="label">Презентация бренда · 2026</p>
+      <h1>Семейная пекарня<br>с характером</h1>
+      <p class="tagline">Хлеб на закваске, сезонная выпечка и уютные завтраки.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s2">
+    <div class="slide-inner">
+      <p class="label">01 · О компании</p>
+      <h2>Небольшая пекарня.<br>Большие чувства.</h2>
+      <p>Мы печём медленно и с душой: закваску кормим каждый день, рецепты сверяем с сезоном, а завтраки собираем как для своих близких.</p>
+      <div class="grid">
+        <div class="tile"><span>◍</span><h3>Закваска</h3><p>Живая, с историей почти в десять лет.</p></div>
+        <div class="tile"><span>✳</span><h3>Сезон</h3><p>Ягоды летом, тыква и корица осенью.</p></div>
+        <div class="tile"><span>☕</span><h3>Завтраки</h3><p>Тёплые, домашние, с хорошим кофе.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s3">
+    <div class="slide-inner">
+      <p class="label">02 · Цель сайта</p>
+      <h2>Знакомит, согревает,<br>приводит к предзаказу.</h2>
+      <p>Лендинг рассказывает об ассортименте, передаёт атмосферу пекарни и подталкивает к главному действию посетителя.</p>
+      <span class="action">Сделать предзаказ →</span>
+    </div>
+  </section>
+
+  <section class="slide" id="s4">
+    <div class="slide-inner">
+      <p class="label">03 · Бренд</p>
+      <h2>Дружелюбный,<br>тёплый, домашний.</h2>
+      <p>Сфера — еда. Визуальный язык прост и понятен: округлые формы, чистые линии и палитра в духе печи и свежей выпечки.</p>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#C46543"></div><strong>Терракотовый</strong><br><small>#C46543</small></div>
+        <div class="swatch"><div class="chip" style="background:#FBF5EA"></div><strong>Сливочный</strong><br><small>#FBF5EA</small></div>
+        <div class="swatch"><div class="chip" style="background:#5C3E2B"></div><strong>Тёплый коричневый</strong><br><small>#5C3E2B</small></div>
+        <div class="swatch"><div class="chip" style="background:#E3B46A"></div><strong>Акцент · золото</strong><br><small>#E3B46A</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s5">
+    <div class="slide-inner">
+      <p class="label">04 · Структура лендинга</p>
+      <h2>Шесть блоков,<br>одна понятная история.</h2>
+      <ol class="steps">
+        <li>Шапка: логотип, название, навигация, кнопка</li>
+        <li>Главный экран: заголовок, польза, изображение, кнопка</li>
+        <li>Описание компании в тоне бренда</li>
+        <li>Три карточки услуг и преимуществ</li>
+        <li>Три отзыва покупателей</li>
+        <li>Модальное окно с формой предзаказа</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide" id="s6">
+    <div class="slide-inner" style="text-align:center">
+      <p class="label">05 · Логотип</p>
+      <div class="hero-logo" style="display:inline-block">
+        <img class="logo" src="assets/logo.svg" alt="Логотип «Тесто & Точка»" style="margin-bottom:0">
+      </div>
+      <p style="margin:24px auto 0">Логотип используется в шапке сайта и в этой презентации. Знак — круглый хлеб с надрезами и точкой, отсылка к названию.</p>
+    </div>
+  </section>
+</body>
+</html>

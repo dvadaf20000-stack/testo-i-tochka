@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Тесто & Точка — семейная пекарня. Хлеб на живой закваске, сезонная выпечка и уютные завтраки. Сделайте предзаказ.">
+  <meta name="theme-color" content="#C46543">
+  <title>Тесто & Точка — семейная пекарня</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- 1. Шапка -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Тесто и Точка — на главную">
+        <img src="assets/logo.svg" alt="Тесто & Точка — семейная пекарня" class="brand-logo">
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a href="#about">О нас</a>
+        <a href="#assortment">Ассортимент</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#order">Как заказать</a>
+        <button class="btn btn-primary nav-mobile-cta" type="button" data-open-modal>Сделать предзаказ</button>
+      </nav>
+
+      <button class="btn btn-primary btn-header" type="button" data-open-modal>Сделать предзаказ</button>
+
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. Главный экран -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Семейная пекарня · печём с 2018 года</p>
+          <h1>Хлеб, который<br><em>пахнет домом</em></h1>
+          <p class="lead">Печём на живой закваске, прислушиваемся к сезону и накрываем завтраки, в которые хочется возвращаться. Закажите заранее — сохраним для вас самое свежее.</p>
+
+          <ul class="hero-benefits">
+            <li><span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span> Закваска, которую кормим каждый день</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span> Без консервантов и «длинных» составов</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span> Выпечка к вашему утру, по предзаказу</li>
+          </ul>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-large" type="button" data-open-modal>Сделать предзаказ</button>
+            <a class="btn btn-ghost btn-large" href="#assortment">Посмотреть ассортимент</a>
+          </div>
+
+          <div class="hero-stats">
+            <div><strong>10 лет</strong><span>живой закваске</span></div>
+            <div><strong>120+</strong><span>булок каждый день</span></div>
+            <div><strong>0</strong><span>консервантов</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <img class="hero-image" src="assets/hero-art.svg" alt="Тёплая сцена в пекарне: хлеб на закваске, сезонная выпечка и чашка кофе">
+          <div class="sticker" aria-hidden="true"><span>печём</span><strong>с любовью</strong><span class="sticker-heart">♥</span></div>
+          <span class="decor decor-dots" aria-hidden="true"></span>
+          <span class="decor decor-ring" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. О компании -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <img src="assets/about-art.svg" alt="Тесто в миске, скалка и колосья на тёплом деревянном столе">
+          <div class="about-note" aria-hidden="true">тесто ≠ просто мука <span>☺</span></div>
+        </div>
+        <div class="about-content reveal">
+          <p class="section-label">Наша история</p>
+          <h2>У нашего хлеба вкус дома. Не случайно.</h2>
+          <p>Мы — небольшая семейная пекарня. Всё начинается с закваски, которую кормим каждый день уже почти десять лет. Тесто поднимается медленно, как настоящая дружба, а на стол попадает тёплым, хрустящим и совсем не «магазинным».</p>
+          <p>Сезон подсказывает нам рецептуры: весной — ревень и зелень, летом — ягоды, осенью — тыква и корица, зимой — пряности и орехи. Завтраки собираем как для своих: хороший кофе, свежая булочка и немного тишины.</p>
+          <div class="signature"><span class="signature-mark" aria-hidden="true">✳</span> С теплом, команда «Тесто &amp; Точка»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Карточки услуг -->
+    <section class="section assortment" id="assortment">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Ассортимент</p>
+          <h2>Что мы печём</h2>
+          <p class="section-sub">Три причины заглянуть к нам пораньше. Всё меняется по сезону, но качество — никогда.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path class="icon-fill" d="M10 38c0-12 9-21 22-21s22 9 22 21c0 7-9 12-22 12s-22-5-22-12Z"/><path d="M10 38c0-12 9-21 22-21s22 9 22 21c0 7-9 12-22 12s-22-5-22-12Z"/><path d="M23 35l8-8M35 32l8-8"/></svg>
+            </div>
+            <span class="card-tag">каждый день</span>
+            <h3>Хлеб на закваске</h3>
+            <p>Пшеничный, ржаной, зерновой и сезонный. Медленная ферментация, ручная формовка, хрустящая корочка и нежный мякиш.</p>
+            <button class="card-link" type="button" data-open-modal data-product="bread">Заказать хлеб <span aria-hidden="true">→</span></button>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path class="icon-fill" d="M32 52c11 0 20-9 20-20S43 12 32 12 12 21 12 32s9 20 20 20Z"/><path d="M32 52c11 0 20-9 20-20S43 12 32 12 12 21 12 32s9 20 20 20Z"/><path d="M32 42a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M32 32c0-5 5-7 8-4"/><path class="icon-fill" d="M45 14c6-6 12-4 14 0-4 6-10 6-14 0Z"/></svg>
+            </div>
+            <span class="card-tag">по сезону</span>
+            <h3>Сезонная выпечка</h3>
+            <p>Пироги, булочки и кексы по настроению сезона: ягодные летом, тыквенные и коричные осенью, пряные зимой.</p>
+            <button class="card-link" type="button" data-open-modal data-product="seasonal">Выбрать выпечку <span aria-hidden="true">→</span></button>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path class="icon-fill" d="M14 28h30v16c0 7-6 12-15 12s-15-5-15-12V28Z"/><path d="M14 28h30v16c0 7-6 12-15 12s-15-5-15-12V28Z"/><path d="M44 32h6c6 0 6 10 0 10h-6"/><path d="M22 22c-4-5 4-7 0-12M34 22c-4-5 4-7 0-12"/><path d="M10 60h42"/></svg>
+            </div>
+            <span class="card-tag">по утрам</span>
+            <h3>Уютные завтраки</h3>
+            <p>Свежая выпечка, кофе и домашнее варенье. Соберём завтрак для вас и близких — можно забрать с собой или остаться за столиком.</p>
+            <button class="card-link" type="button" data-open-modal data-product="breakfast">Заказать завтрак <span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+
+        <div class="custom-note reveal">
+          <span aria-hidden="true">✳</span>
+          <p>Не нашли нужное? Расскажите идею в форме предзаказа — постараемся испечь именно то, о чём мечтаете.</p>
+          <button class="text-link" type="button" data-open-modal data-product="custom">Написать нам <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Отзывы -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Отзывы</p>
+          <h2>Нас любят по-соседски</h2>
+          <p class="section-sub">Самое приятное в нашей работе — когда за любимым хлебом возвращаются снова.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <figure class="review reveal">
+            <div class="stars" aria-label="5 из 5">★★★★★</div>
+            <blockquote>«Беру хлеб каждую субботу. Закваска — что-то волшебное: хрустит, а мякиш такой нежный. Дома уже совсем не печём сами».</blockquote>
+            <figcaption><span class="avatar">ОМ</span><span><strong>Ольга М.</strong><small>постоянная покупательница</small></span></figcaption>
+          </figure>
+
+          <figure class="review reveal">
+            <div class="stars" aria-label="5 из 5">★★★★★</div>
+            <blockquote>«Заказал завтрак на день рождения жены. Всё привезли тёплым и красиво упакованным. Очень по-человечески, спасибо».</blockquote>
+            <figcaption><span class="avatar">ИК</span><span><strong>Игорь К.</strong><small>предзаказ на праздник</small></span></figcaption>
+          </figure>
+
+          <figure class="review reveal">
+            <div class="stars" aria-label="5 из 5">★★★★★</div>
+            <blockquote>«Тыквенный пирог осенью — моя любимая история. Дети просят его даже летом. У вас получается настоящий уют».</blockquote>
+            <figcaption><span class="avatar">МЛ</span><span><strong>Мария Л.</strong><small>мама двух маленьких помощников</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Финальный призыв -->
+    <section class="section final-cta" id="order">
+      <div class="container cta-inner reveal">
+        <div class="cta-copy">
+          <p class="section-label">Предзаказ</p>
+          <h2>Оставьте место для свежего хлеба</h2>
+          <p>Расскажите пару слов о том, что хочется испечь. Мы свяжемся, уточним детали и подготовим заказ к нужному времени.</p>
+        </div>
+        <button class="btn btn-cream btn-large" type="button" data-open-modal>Сделать предзаказ</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="Тесто & Точка" class="footer-logo">
+        <p>Печём медленно. Любим сильно.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#about">О нас</a>
+        <a href="#assortment">Ассортимент</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#order">Предзаказ</a>
+      </nav>
+      <p class="footer-copy">© 2026 «Тесто &amp; Точка»<span>Сделано с теплом</span></p>
+    </div>
+  </footer>
+
+  <!-- 6. Модальное окно с формой заявки -->
+  <div class="modal" id="order-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="Закрыть окно" data-close-modal><span aria-hidden="true">×</span></button>
+
+      <div class="modal-body" id="form-view">
+        <p class="section-label">Предзаказ</p>
+        <h2 id="modal-title">Свежее — для вас</h2>
+        <p class="modal-intro">Заполните короткую форму, и мы свяжемся с вами, чтобы уточнить детали заказа.</p>
+
+        <form id="order-form">
+          <div class="field">
+            <label for="order-name">Ваше имя</label>
+            <input id="order-name" name="name" type="text" placeholder="Как к вам обращаться?" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="order-phone">Телефон</label>
+            <input id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (999) 123-45-67" autocomplete="tel" minlength="10" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="order-date">Когда удобно получить</label>
+              <input id="order-date" name="date" type="date">
+            </div>
+            <div class="field">
+              <label for="order-product">Что интересно</label>
+              <select id="order-product" name="product">
+                <option value="bread">Хлеб на закваске</option>
+                <option value="seasonal">Сезонная выпечка</option>
+                <option value="breakfast">Уютный завтрак</option>
+                <option value="custom">Что-то особенное</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="order-comment">Комментарий</label>
+            <textarea id="order-comment" name="comment" rows="3" placeholder="Например: два ржаных хлеба и коробку булочек к субботе"></textarea>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" required>
+            <span>Согласен(на) на обработку данных для связи по этой заявке</span>
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Отправить предзаказ</button>
+        </form>
+      </div>
+
+      <div class="modal-success" id="success-view" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Спасибо!</h2>
+        <p>Заявка принята. Мы скоро свяжемся с вами, чтобы уточнить детали и название любимого хлеба.</p>
+        <button class="btn btn-primary" type="button" data-close-modal>Отлично</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

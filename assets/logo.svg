@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 112" fill="none" role="img" aria-label="Тесто и Точка — семейная пекарня">
+  <g transform="translate(6 10)">
+    <circle cx="46" cy="46" r="45" fill="#C46543"/>
+    <circle cx="46" cy="46" r="38" fill="#FBF3E6"/>
+    <path d="M20 53c0-13 11-23 26-23s26 10 26 23c0 8-10 13-26 13s-26-5-26-13Z" fill="#E0AC67"/>
+    <path d="M31 52l7-8M45 48l7-8M58 51l6-7" stroke="#A9502F" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="76" cy="76" r="7.5" fill="#5C3E2B"/>
+    <path d="M17 81c-7-10-8-22-2-32" stroke="#FBF3E6" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="12" cy="55" rx="2.8" ry="6" transform="rotate(-28 12 55)" fill="#FBF3E6"/>
+    <ellipse cx="16" cy="62" rx="2.8" ry="6" transform="rotate(-28 16 62)" fill="#FBF3E6"/>
+    <ellipse cx="11" cy="68" rx="2.8" ry="6" transform="rotate(-45 11 68)" fill="#FBF3E6"/>
+  </g>
+  <text x="108" y="56" font-family="'Trebuchet MS','Segoe UI',Arial,sans-serif" font-size="38" font-weight="700" fill="#5C3E2B">Тесто <tspan fill="#C46543">&amp;</tspan> Точка</text>
+  <text x="110" y="85" font-family="'Trebuchet MS','Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="4.2" fill="#A9502F">СЕМЕЙНАЯ ПЕКАРНЯ</text>
+</svg>
