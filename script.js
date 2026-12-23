@@ -84,8 +84,13 @@ function closeModal() {
   }
 }
 
-document.querySelectorAll('[data-open-modal]').forEach((button) => {
-  button.addEventListener('click', () => openModal(button));
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-open-modal]');
+  if (!trigger) return;
+  // Элементы, которые только закрывают модалку, не должны открывать её
+  if (trigger.hasAttribute('data-close-modal')) return;
+  event.preventDefault();
+  openModal(trigger);
 });
 
 document.querySelectorAll('[data-close-modal]').forEach((button) => {
@@ -127,6 +132,128 @@ orderForm.addEventListener('submit', (event) => {
   formView.hidden = true;
   successView.hidden = false;
   successButton.focus();
+});
+
+/* ---------- Звуки интерфейса ---------- */
+
+const soundToggle = document.querySelector('.sound-toggle');
+const SOUND_KEY = 'tt-sound-enabled';
+
+function readSoundPreference() {
+  try {
+    return localStorage.getItem(SOUND_KEY) !== 'off';
+  } catch (error) {
+    return true;
+  }
+}
+
+function writeSoundPreference(enabled) {
+  try {
+    localStorage.setItem(SOUND_KEY, enabled ? 'on' : 'off');
+  } catch (error) {
+    // localStorage может быть недоступен (приватный режим) — настройка действует в рамках текущей сессии
+  }
+}
+
+let soundEnabled = readSoundPreference();
+let audioCtx = null;
+
+function ensureAudioContext() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return null;
+  try {
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  } catch (error) {
+    return null;
+  }
+}
+
+function setSoundEnabled(enabled) {
+  soundEnabled = enabled;
+  writeSoundPreference(enabled);
+  if (!soundToggle) return;
+  soundToggle.setAttribute('aria-pressed', String(enabled));
+  soundToggle.setAttribute('aria-label', enabled ? 'Выключить звук' : 'Включить звук');
+  soundToggle.setAttribute('title', enabled ? 'Выключить звук' : 'Включить звук');
+}
+
+function playTone({ frequency, duration, type = 'sine', volume = 0.12, when = 0, slideTo = null }) {
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+
+  try {
+    const start = ctx.currentTime + when;
+    const end = start + duration;
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, start);
+    if (slideTo) {
+      oscillator.frequency.exponentialRampToValueAtTime(slideTo, end);
+    }
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, end);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+    oscillator.start(start);
+    oscillator.stop(end + 0.02);
+  } catch (error) {
+    // Звук не критичен для работы интерфейса
+  }
+}
+
+function playSound(name) {
+  if (!soundEnabled) return;
+
+  try {
+    switch (name) {
+      case 'order':
+        // Тёплый подтверждающий звук для предзаказа
+        playTone({ frequency: 523.25, duration: 0.16, type: 'sine', volume: 0.11, when: 0 });
+        playTone({ frequency: 783.99, duration: 0.22, type: 'sine', volume: 0.1, when: 0.11 });
+        break;
+      case 'assortment':
+        // Мягкий щелчок-переход к ассортименту
+        playTone({ frequency: 420, duration: 0.09, type: 'triangle', volume: 0.09, when: 0, slideTo: 260 });
+        playTone({ frequency: 660, duration: 0.08, type: 'sine', volume: 0.05, when: 0.04 });
+        break;
+      case 'reviews':
+        // Лёгкий звонкий звук для отзывов
+        playTone({ frequency: 880, duration: 0.18, type: 'sine', volume: 0.07, when: 0 });
+        playTone({ frequency: 1174.66, duration: 0.2, type: 'sine', volume: 0.055, when: 0.07 });
+        break;
+      default:
+        break;
+    }
+  } catch (error) {
+    // Звук не критичен для работы интерфейса
+  }
+}
+
+setSoundEnabled(soundEnabled);
+
+if (soundToggle) {
+  soundToggle.addEventListener('click', () => {
+    const nextState = !soundEnabled;
+    setSoundEnabled(nextState);
+    if (nextState) playSound('order');
+  });
+}
+
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-sound]');
+  if (!trigger) return;
+  // Кнопка переключения звука обрабатывается отдельно
+  if (trigger.classList.contains('sound-toggle')) return;
+  playSound(trigger.dataset.sound);
 });
 
 /* ---------- Появление блоков при прокрутке ---------- */
