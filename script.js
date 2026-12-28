@@ -163,9 +163,6 @@ function ensureAudioContext() {
   if (!AudioContextClass) return null;
   try {
     if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
     return audioCtx;
   } catch (error) {
     return null;
@@ -181,8 +178,7 @@ function setSoundEnabled(enabled) {
   soundToggle.setAttribute('title', enabled ? 'Выключить звук' : 'Включить звук');
 }
 
-function playTone({ frequency, duration, type = 'sine', volume = 0.12, when = 0, slideTo = null }) {
-  const ctx = ensureAudioContext();
+function playTone(ctx, { frequency, duration, type = 'sine', volume = 0.12, when = 0, slideTo = null }) {
   if (!ctx) return;
 
   try {
@@ -214,29 +210,53 @@ function playSound(name) {
   if (!soundEnabled) return;
 
   try {
-    switch (name) {
-      case 'order':
-        // Тёплый подтверждающий звук для предзаказа
-        playTone({ frequency: 523.25, duration: 0.16, type: 'sine', volume: 0.11, when: 0 });
-        playTone({ frequency: 783.99, duration: 0.22, type: 'sine', volume: 0.1, when: 0.11 });
-        break;
-      case 'assortment':
-        // Мягкий щелчок-переход к ассортименту
-        playTone({ frequency: 420, duration: 0.09, type: 'triangle', volume: 0.09, when: 0, slideTo: 260 });
-        playTone({ frequency: 660, duration: 0.08, type: 'sine', volume: 0.05, when: 0.04 });
-        break;
-      case 'reviews':
-        // Лёгкий звонкий звук для отзывов
-        playTone({ frequency: 880, duration: 0.18, type: 'sine', volume: 0.07, when: 0 });
-        playTone({ frequency: 1174.66, duration: 0.2, type: 'sine', volume: 0.055, when: 0.07 });
-        break;
-      default:
-        break;
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+
+    const play = () => {
+      switch (name) {
+        case 'order':
+          // Тёплый подтверждающий звук для предзаказа
+          playTone(ctx, { frequency: 523.25, duration: 0.16, type: 'sine', volume: 0.11, when: 0 });
+          playTone(ctx, { frequency: 783.99, duration: 0.22, type: 'sine', volume: 0.1, when: 0.11 });
+          break;
+        case 'assortment':
+          // Мягкий щелчок-переход к ассортименту
+          playTone(ctx, { frequency: 420, duration: 0.09, type: 'triangle', volume: 0.09, when: 0, slideTo: 260 });
+          playTone(ctx, { frequency: 660, duration: 0.08, type: 'sine', volume: 0.05, when: 0.04 });
+          break;
+        case 'reviews':
+          // Лёгкий звонкий звук для отзывов
+          playTone(ctx, { frequency: 880, duration: 0.18, type: 'sine', volume: 0.07, when: 0 });
+          playTone(ctx, { frequency: 1174.66, duration: 0.2, type: 'sine', volume: 0.055, when: 0.07 });
+          break;
+        default:
+          break;
+      }
+    };
+
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+      // На мобильных resume() должен запускаться внутри пользовательского жеста.
+      ctx.resume().then(play).catch(() => {});
+    } else {
+      play();
     }
   } catch (error) {
     // Звук не критичен для работы интерфейса
   }
 }
+
+function unlockAudio() {
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+  if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+    ctx.resume().catch(() => {});
+  }
+}
+
+['pointerdown', 'touchstart', 'keydown'].forEach((eventName) => {
+  document.addEventListener(eventName, unlockAudio, { passive: true });
+});
 
 setSoundEnabled(soundEnabled);
 
