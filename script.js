@@ -49,9 +49,27 @@ const formView = document.getElementById('form-view');
 const successView = document.getElementById('success-view');
 const orderForm = document.getElementById('order-form');
 const productSelect = document.getElementById('order-product');
+const phoneInput = document.getElementById('order-phone');
 const successButton = successView.querySelector('button');
 
 let lastFocusedElement = null;
+
+// В поле телефона разрешаем только цифры и символы формата +7 (999) 123-45-67
+if (phoneInput) {
+  const disallowedPhoneChars = /[^\d+\-() ]/g;
+
+  phoneInput.addEventListener('input', () => {
+    const caret = phoneInput.selectionStart;
+    const beforeCaret = phoneInput.value.slice(0, caret);
+    const cleaned = phoneInput.value.replace(disallowedPhoneChars, '');
+
+    if (cleaned !== phoneInput.value) {
+      phoneInput.value = cleaned;
+      const nextCaret = beforeCaret.replace(disallowedPhoneChars, '').length;
+      phoneInput.setSelectionRange(nextCaret, nextCaret);
+    }
+  });
+}
 
 function openModal(trigger) {
   lastFocusedElement = trigger || document.activeElement;
